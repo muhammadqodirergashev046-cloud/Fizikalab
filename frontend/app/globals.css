@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8fafc; --card: #ffffff; --hover: #f1f5f9; --line: #e2e8f0;
+  --ink: #0f172a; --muted: #64748b; --accent: #4f46e5; --coral: #f43f5e; --sun: #f59e0b;
+}
+.dark {
+  --bg: #090d16; --card: #111827; --hover: #1e293b; --line: #1f2937;
+  --ink: #f8fafc; --muted: #94a3b8; --accent: #6366f1; --coral: #fb7185; --sun: #fbbf24;
+}
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  background-color: var(--bg); color: var(--ink);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px; background-attachment: fixed;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+body::before { content: ""; position: fixed; inset: 0; background: var(--bg); opacity: .86; z-index: -1; }
+h1, h2, h3 { font-family: var(--font-head), var(--font-body), sans-serif; letter-spacing: -0.01em; }
+.panel { border: 1px solid var(--line); background: var(--card); border-radius: 1.25rem; padding: 1.125rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08); transition: border-color .2s ease, box-shadow .2s ease; }
+.field { border: 1px solid var(--line); background: var(--card); border-radius: .75rem; padding: .5rem .75rem; font-size: .9rem; transition: border-color .15s ease, box-shadow .15s ease; }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.range { width: 100%; accent-color: var(--accent); height: 1.5rem; }
+.sim-skeleton { min-height: 420px; display: grid; place-items: center; border-radius: 1.5rem; color: var(--muted);
+  background: linear-gradient(100deg, var(--hover) 30%, var(--card) 50%, var(--hover) 70%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.vec-label { display: inline-block; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; transform: translate(0, -50%); }
+.prose-fizika p { margin: .6rem 0; line-height: 1.7; } .prose-fizika ul { margin: .6rem 0 .6rem 1.2rem; list-style: disc; } .prose-fizika li { margin: .25rem 0; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(14px) rotate(3deg); } }
+@keyframes ripple { 0% { r: 8; opacity: .8; } 100% { r: 60; opacity: 0; } }
+.hero-block { animation: bob 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hero-ripple { animation: ripple 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-block, .hero-ripple, .sim-skeleton { animation: none; } }
